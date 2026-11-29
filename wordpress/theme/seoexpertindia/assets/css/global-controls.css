@@ -1,0 +1,12 @@
+/* Shared controls remain outside Elementor containers and their clipping contexts. */
+.sei-sticky-controls{--control-bg:#020817;--control-ink:#EEF2FB;--control-gold:#F3C95F;--control-gold-deep:#D4A72C;--control-whatsapp:#25d366;position:fixed;inset:auto 0 0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--control-bg);color:var(--control-ink);font-family:'Plus Jakarta Sans',sans-serif}
+.sei-sticky-controls .bar-center{display:flex;flex:1;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;min-width:0}
+.sei-sticky-controls span{font-size:11.5px;line-height:1.4;font-weight:700;text-align:center}
+.sei-sticky-controls .bar-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex-shrink:0;border:0;border-radius:50%;cursor:pointer}
+.sei-sticky-controls .wa-btn{background:var(--control-whatsapp)}
+.sei-sticky-controls .top-btn{background:var(--control-gold);color:var(--control-bg);opacity:1;pointer-events:auto}
+.sei-sticky-controls .btn-primary{display:inline-flex;align-items:center;padding:6px 14px;border-radius:6px;background:linear-gradient(120deg,var(--control-gold-deep),var(--control-gold));color:var(--control-bg);font-size:11px;font-weight:700;text-decoration:none}
+.sei-sticky-controls svg{width:22px;height:22px}
+.sei-sticky-controls a:focus-visible,.sei-sticky-controls button:focus-visible{outline:2px solid var(--control-ink);outline-offset:3px}
+body{padding-bottom:72px}
+@media(max-width:600px){body{padding-bottom:112px}.sei-sticky-controls{padding:8px 10px}.sei-sticky-controls span{font-size:10px}.sei-sticky-controls .bar-btn{width:34px;height:34px}}

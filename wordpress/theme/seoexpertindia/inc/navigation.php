@@ -75,7 +75,10 @@ function sei_menu_tree() {
 				}
 				return $out;
 			};
-			return $build( 0 );
+			$tree = $build( 0 );
+			if ( $tree ) {
+				return $tree;
+			}
 		}
 	}
 	$tree = array();

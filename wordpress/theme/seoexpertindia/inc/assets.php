@@ -23,7 +23,8 @@ function sei_page_styles() {
 		// Blog, archives and new pages: the shared base used by the company pages (includes footer styles).
 		$handles = array( 'sei-header', 'sei-home', 'sei-site-pages' );
 	}
-	return array_values( array_filter( array_map( 'sanitize_key', $handles ) ) );
+	// The global header must never depend on imported per-page style metadata.
+	return array_values( array_unique( array_merge( array( 'sei-header' ), array_filter( array_map( 'sanitize_key', $handles ) ) ) ) );
 }
 
 /**
@@ -71,6 +72,8 @@ add_action(
 			$previous = $handle;
 		}
 		wp_enqueue_style( 'sei-theme', $uri . 'css/theme.css', array( $previous ), sei_asset_version( 'css/theme.css' ) );
+		wp_enqueue_style( 'sei-global-controls', $uri . 'css/global-controls.css', array( 'sei-theme' ), sei_asset_version( 'css/global-controls.css' ) );
+		wp_enqueue_script( 'sei-global-controls', $uri . 'js/global-controls.js', array(), sei_asset_version( 'js/global-controls.js' ), array( 'in_footer' => true ) );
 
 		wp_enqueue_script( 'sei-site', $uri . 'js/site.js', array(), sei_asset_version( 'js/site.js' ), array( 'in_footer' => true ) );
 		wp_localize_script(

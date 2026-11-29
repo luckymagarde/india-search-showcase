@@ -438,7 +438,7 @@ class SEIDI_Importer {
 	private function step_menu() {
 		$this->ensure_blog_page();
 		$menu = wp_get_nav_menu_object( self::MENU_NAME );
-		$menu_id = $menu ? (int) $menu->term_id : (int) wp_create_nav_menu( self::MENU_NAME );
+		$menu_id = $menu ? (int) $menu->term_id : wp_create_nav_menu( self::MENU_NAME );
 		if ( is_wp_error( $menu_id ) || ! $menu_id ) {
 			throw new RuntimeException( __( 'The menu could not be created.', 'seoexpertindia-demo-importer' ) );
 		}
@@ -448,7 +448,12 @@ class SEIDI_Importer {
 		}
 		$structure = $this->manifest()['menu'];
 		foreach ( $structure['top'] as $entry ) {
-			list( $title, $path ) = $entry;
+			// Accept both tuple manifests and associative menu records.
+			$title = $entry['title'] ?? $entry[0] ?? '';
+			$path = $entry['path'] ?? $entry[1] ?? '';
+			if ( ! $title || ! $path ) {
+				throw new RuntimeException( 'Invalid menu entry: title and path are required.' );
+			}
 			$item = $this->add_menu_item( $menu_id, $title, $path );
 			if ( '/services/' === $path ) {
 				foreach ( $structure['mega'] as $category ) {
@@ -458,6 +463,9 @@ class SEIDI_Importer {
 					}
 				}
 			}
+		}
+		if ( ! wp_get_nav_menu_items( $menu_id ) ) {
+			throw new RuntimeException( 'The imported menu is empty; the existing menu location was not changed.' );
 		}
 		$locations            = (array) get_theme_mod( 'nav_menu_locations', array() );
 		$locations['primary'] = $menu_id;

@@ -216,9 +216,10 @@ for f in sorted(CAP.glob('*.json')):
         if wrap and wrap.name=='div' and len([c for c in wrap.children if isinstance(c,Tag)])==1: wrap.decompose()
         else: ft.decompose()
     if path!='/' and d['footer']:
-        fs=BeautifulSoup(d['footer'],'html.parser'); bar=fs.select_one('.challenge-bar')
-        if bar: soup.append(bar)
+        fs=BeautifulSoup(d['footer'],'html.parser')
         if 'Recent Work' in d['footer'] and footer_html is None: footer_html=fs.select_one('footer#contact')
+    # Sticky controls belong to the theme footer, not individual Elementor pages.
+    for bar in soup.select('.challenge-bar'): bar.decompose()
     for pid,items in d['tabs'].items():
         panel=soup.find(id=pid)
         if not panel: continue

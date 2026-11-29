@@ -81,6 +81,7 @@ Every unchecked page still needs independently written 5,000-word content, relev
 - [x] Verify source associations, exact duplicate removal, canonical and desktop/tablet/mobile rendering without filters; source rankings are undated, not live checks.
 
 ## WordPress theme + one-click demo import (Nov 19 brief)
+- [x] Repair post-import navigation and global sticky controls; isolated regression/syntax/archive checks and updated theme/importer ZIPs. Customer hosting remains unverified.
 - [x] Audit routes, CSS, media, interactions; capture all 36 pages from the running site.
 - [x] Theme `seoexpertindia`: header with WP-menu three-column mega menu, Quick Consultation, Elementor-friendly templates, blog templates, global colours/fonts.
 - [x] Elementor JSON per page (containers + editable SEO Expert India widgets), editable global footer template.
